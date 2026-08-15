@@ -1,0 +1,1173 @@
+/* ==========================================
+   RUPEETRACK STUDENT
+   Complete UI
+========================================== */
+
+
+/* ---------- RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ---------- BODY ---------- */
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #f8fafc,
+            #ecfeff
+        );
+
+    color: #111827;
+
+    padding: 25px 15px;
+}
+
+
+/* ---------- APP ---------- */
+
+.app {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+}
+
+
+/* ---------- COMMON ---------- */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ---------- BRAND ---------- */
+
+.brand {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+.brand-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: auto;
+    margin-bottom: 12px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed
+        );
+
+    color: white;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    box-shadow:
+        0 12px 25px
+        rgba(79, 70, 229, 0.25);
+}
+
+
+.brand h1 {
+    font-size: 34px;
+    font-weight: 850;
+}
+
+
+.brand p {
+    margin-top: 6px;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* ---------- SETUP ---------- */
+
+.setup-screen {
+    min-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+
+.setup-card {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 45px
+        rgba(15, 23, 42, 0.08);
+}
+
+
+.setup-card h2 {
+    font-size: 23px;
+
+    margin-bottom: 8px;
+}
+
+
+.setup-description {
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+
+/* ---------- FORMS ---------- */
+
+form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+label {
+    margin-top: 8px;
+
+    color: #374151;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+
+input,
+select {
+    width: 100%;
+
+    padding: 14px;
+
+    border:
+        1px solid #dbe2ea;
+
+    border-radius: 11px;
+
+    background: #f8fafc;
+
+    color: #111827;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+        0.2s ease;
+}
+
+
+input:focus,
+select:focus {
+    border-color: #6366f1;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(99, 102, 241, 0.10);
+}
+
+
+/* ---------- RUPEE INPUT ---------- */
+
+.input-box {
+    display: flex;
+
+    align-items: center;
+
+    border:
+        1px solid #dbe2ea;
+
+    border-radius: 11px;
+
+    background: #f8fafc;
+
+    overflow: hidden;
+}
+
+
+.input-box span {
+    padding-left: 14px;
+
+    color: #64748b;
+
+    font-weight: 700;
+}
+
+
+.input-box input {
+    border: none;
+
+    background: transparent;
+
+    box-shadow: none;
+}
+
+
+.input-box:focus-within {
+    border-color: #6366f1;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(99, 102, 241, 0.10);
+}
+
+
+/* ---------- PRIMARY BUTTON ---------- */
+
+.primary-button {
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 14px 18px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #6366f1
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+.primary-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 22px
+        rgba(79, 70, 229, 0.25);
+}
+
+
+.primary-button:active {
+    transform: translateY(0);
+}
+
+
+/* ---------- SECONDARY BUTTON ---------- */
+
+.secondary-button {
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border:
+        1px solid #c7d2fe;
+
+    border-radius: 10px;
+
+    background: #eef2ff;
+
+    color: #4338ca;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+.secondary-button:hover {
+    background: #e0e7ff;
+}
+
+
+/* ---------- HEADER ---------- */
+
+.app-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+
+.app-header h1 {
+    font-size: 30px;
+
+    font-weight: 850;
+}
+
+
+.app-header p {
+    margin-top: 4px;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+.reset-button {
+    padding: 8px 13px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #fee2e2;
+
+    color: #dc2626;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+.reset-button:hover {
+    background: #fecaca;
+}
+
+
+/* ---------- BALANCE ---------- */
+
+.balance-card {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 27px;
+
+    margin-bottom: 15px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #111827,
+            #312e81
+        );
+
+    color: white;
+
+    box-shadow:
+        0 15px 35px
+        rgba(30, 41, 59, 0.20);
+}
+
+
+.balance-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    right: -60px;
+    top: -70px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+}
+
+
+.balance-card p {
+    position: relative;
+
+    z-index: 2;
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+
+    margin-bottom: 7px;
+}
+
+
+.balance-card h2 {
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 38px;
+
+    font-weight: 850;
+
+    margin-bottom: 18px;
+}
+
+
+/* ---------- PROGRESS ---------- */
+
+.progress-container {
+    width: 100%;
+
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background:
+        #e5e7eb;
+}
+
+
+.balance-card
+.progress-container {
+    background:
+        rgba(255, 255, 255, 0.15);
+}
+
+
+.progress-bar {
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: white;
+
+    transition:
+        width 0.5s ease;
+}
+
+
+.balance-card small {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #cbd5e1;
+
+    font-size: 12px;
+}
+
+
+/* ---------- SUMMARY ---------- */
+
+.summary {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 14px;
+
+    margin-bottom: 14px;
+}
+
+
+.summary-card {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 6px 20px
+        rgba(15, 23, 42, 0.06);
+}
+
+
+.summary-card span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    margin-bottom: 7px;
+}
+
+
+.summary-card strong {
+    font-size: 21px;
+
+    font-weight: 800;
+}
+
+
+/* ---------- DAILY ---------- */
+
+.daily-card {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+    padding: 20px;
+
+    margin-bottom: 15px;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ecfdf5,
+            #f0fdf4
+        );
+
+    border:
+        1px solid #bbf7d0;
+}
+
+
+.daily-card div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+.daily-card span {
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+.daily-card strong {
+    font-size: 20px;
+
+    color: #166534;
+}
+
+
+/* ---------- CARD ---------- */
+
+.card {
+    background: white;
+
+    padding: 24px;
+
+    margin-bottom: 15px;
+
+    border-radius: 19px;
+
+    box-shadow:
+        0 6px 20px
+        rgba(15, 23, 42, 0.06);
+}
+
+
+.card h2 {
+    font-size: 19px;
+
+    margin-bottom: 18px;
+}
+
+
+/* ---------- SECTION HEADER ---------- */
+
+.section-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+
+.section-header h2 {
+    margin-bottom: 3px;
+}
+
+
+.section-header p {
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+.count-badge {
+    min-width: 30px;
+
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0 8px;
+
+    border-radius: 50px;
+
+    background: #eef2ff;
+
+    color: #4338ca;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* ---------- EXPENSE HISTORY ---------- */
+
+#expense-search {
+    margin-bottom: 10px;
+}
+
+
+#history-filter {
+    margin-bottom: 15px;
+}
+
+
+.expense-history {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* ---------- EXPENSE ITEM ---------- */
+
+.expense-item {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    border:
+        1px solid #edf0f4;
+
+    border-radius: 13px;
+
+    background: #fafafa;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+.expense-item:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 15px
+        rgba(15, 23, 42, 0.06);
+}
+
+
+.expense-main {
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.expense-title {
+    font-size: 15px;
+
+    font-weight: 750;
+
+    color: #111827;
+
+    word-break: break-word;
+}
+
+
+.expense-meta {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-top: 6px;
+}
+
+
+.expense-category {
+    display: inline-block;
+
+    padding: 3px 8px;
+
+    border-radius: 20px;
+
+    background: #eef2ff;
+
+    color: #4338ca;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+.expense-date {
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+.expense-right {
+    display: flex;
+
+    align-items: flex-end;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.expense-amount {
+    color: #dc2626;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+/* ---------- ACTION BUTTONS ---------- */
+
+.expense-actions {
+    display: flex;
+
+    gap: 5px;
+}
+
+
+.action-button {
+    padding: 5px 8px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+.edit-button {
+    background: #e0e7ff;
+
+    color: #4338ca;
+}
+
+
+.edit-button:hover {
+    background: #c7d2fe;
+}
+
+
+.delete-button {
+    background: #fee2e2;
+
+    color: #dc2626;
+}
+
+
+.delete-button:hover {
+    background: #fecaca;
+}
+
+
+/* ---------- EMPTY STATE ---------- */
+
+.empty-state {
+    padding: 30px 15px;
+
+    text-align: center;
+
+    color: #64748b;
+}
+
+
+.empty-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 10px;
+
+    border-radius: 50%;
+
+    background: #f1f5f9;
+
+    color: #6366f1;
+
+    font-size: 20px;
+
+    font-weight: 800;
+}
+
+
+.empty-state h3 {
+    margin-bottom: 5px;
+
+    color: #374151;
+
+    font-size: 15px;
+}
+
+
+.empty-state p {
+    font-size: 12px;
+}
+
+
+/* ---------- GOAL ---------- */
+
+.goal-display {
+    margin-top: 20px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid #edf0f4;
+}
+
+
+.goal-display h3 {
+    font-size: 17px;
+
+    margin-bottom: 7px;
+}
+
+
+.goal-display p {
+    color: #64748b;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+
+.goal-display
+.progress-container {
+    background: #e5e7eb;
+}
+
+
+.goal-display
+.progress-bar {
+    background:
+        linear-gradient(
+            90deg,
+            #4f46e5,
+            #7c3aed
+        );
+}
+
+
+/* ---------- MODAL ---------- */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 15px;
+
+    background:
+        rgba(15, 23, 42, 0.55);
+
+    backdrop-filter:
+        blur(4px);
+}
+
+
+.modal-content {
+    width: 100%;
+
+    max-width: 450px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background: white;
+
+    box-shadow:
+        0 25px 60px
+        rgba(15, 23, 42, 0.25);
+}
+
+
+.modal-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+}
+
+
+.modal-header h2 {
+    font-size: 20px;
+}
+
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f1f5f9;
+
+    color: #475569;
+
+    font-size: 22px;
+
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+
+.modal-close:hover {
+    background: #e2e8f0;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    text-align: center;
+
+    padding: 20px 0 10px;
+
+    color: #64748b;
+}
+
+
+footer p {
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+footer small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+
+    .setup-screen {
+        min-height: 95vh;
+    }
+
+
+    .brand h1 {
+        font-size: 29px;
+    }
+
+
+    .setup-card {
+        padding: 22px;
+    }
+
+
+    .app-header h1 {
+        font-size: 26px;
+    }
+
+
+    .balance-card {
+        padding: 23px;
+    }
+
+
+    .balance-card h2 {
+        font-size: 31px;
+    }
+
+
+    .summary,
+    .daily-card {
+        gap: 9px;
+    }
+
+
+    .summary-card,
+    .daily-card {
+        padding: 16px;
+    }
+
+
+    .summary-card strong,
+    .daily-card strong {
+        font-size: 17px;
+    }
+
+
+    .card {
+        padding: 19px;
+    }
+
+
+    .expense-item {
+        align-items: flex-start;
+    }
+
+
+    .expense-right {
+        flex-shrink: 0;
+    }
+
+}
+
+
+/* ---------- SMALL PHONES ---------- */
+
+@media (max-width: 380px) {
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+
+    .daily-card {
+        grid-template-columns: 1fr;
+    }
+
+
+    .balance-card h2 {
+        font-size: 28px;
+    }
+
+
+    .expense-item {
+        flex-direction: column;
+    }
+
+
+    .expense-right {
+        width: 100%;
+
+        align-items: flex-start;
+
+        flex-direction: row;
+
+        justify-content: space-between;
+    }
+
+}

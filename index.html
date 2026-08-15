@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ne">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="RupeeTrack Student - Smart money tracker for students"
+    >
+
+    <title>RupeeTrack Student</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <main class="app">
+
+
+        <!-- =====================================
+             SETUP SCREEN
+        ====================================== -->
+
+        <section
+            id="setup-screen"
+            class="setup-screen"
+        >
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    रु
+                </div>
+
+                <h1>
+                    RupeeTrack
+                </h1>
+
+                <p>
+                    Students का लागि smart money tracker
+                </p>
+
+            </div>
+
+
+            <div class="setup-card">
+
+                <h2>
+                    आफ्नो Budget Setup गरौँ
+                </h2>
+
+                <p class="setup-description">
+                    पहिले तिम्रो monthly allowance वा income
+                    set गरौँ।
+                </p>
+
+
+                <form
+                    id="setup-form"
+                    autocomplete="off"
+                >
+
+                    <label for="monthly-allowance">
+                        Monthly Allowance
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <span>
+                            रु
+                        </span>
+
+                        <input
+                            type="number"
+                            id="monthly-allowance"
+                            placeholder="15000"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <label for="month-days">
+                        महिनामा कति दिन?
+                    </label>
+
+                    <input
+                        type="number"
+                        id="month-days"
+                        value="30"
+                        min="1"
+                        max="31"
+                        required
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Budget सुरु गर्नुहोस्
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             DASHBOARD
+        ====================================== -->
+
+        <section
+            id="dashboard"
+            class="dashboard hidden"
+        >
+
+
+            <!-- HEADER -->
+
+            <header class="app-header">
+
+                <div>
+
+                    <h1>
+                        RupeeTrack
+                    </h1>
+
+                    <p>
+                        तपाईंको student budget
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="reset-budget"
+                    class="reset-button"
+                    type="button"
+                >
+                    Reset
+                </button>
+
+            </header>
+
+
+
+            <!-- =================================
+                 BALANCE
+            ================================== -->
+
+            <section class="balance-card">
+
+                <p>
+                    Remaining Balance
+                </p>
+
+                <h2 id="remaining-balance">
+                    रु ०
+                </h2>
+
+
+                <div class="progress-container">
+
+                    <div
+                        id="budget-progress"
+                        class="progress-bar"
+                    ></div>
+
+                </div>
+
+
+                <small id="budget-used">
+                    ०% खर्च भयो
+                </small>
+
+            </section>
+
+
+
+            <!-- =================================
+                 SUMMARY
+            ================================== -->
+
+            <section class="summary">
+
+                <div class="summary-card">
+
+                    <span>
+                        Monthly Allowance
+                    </span>
+
+                    <strong id="monthly-total">
+                        रु ०
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Total Spent
+                    </span>
+
+                    <strong id="total-spent">
+                        रु ०
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 DAILY
+            ================================== -->
+
+            <section class="daily-card">
+
+                <div>
+
+                    <span>
+                        आजको Safe Limit
+                    </span>
+
+                    <strong id="daily-limit">
+                        रु ०
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        आजको खर्च
+                    </span>
+
+                    <strong id="today-spent">
+                        रु ०
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 QUICK EXPENSE
+            ================================== -->
+
+            <section class="card">
+
+                <h2>
+                    Quick Expense
+                </h2>
+
+
+                <form
+                    id="expense-form"
+                    autocomplete="off"
+                >
+
+                    <label for="expense-name">
+                        केमा खर्च भयो?
+                    </label>
+
+                    <input
+                        type="text"
+                        id="expense-name"
+                        placeholder="जस्तै: खाजा"
+                        maxlength="60"
+                        required
+                    >
+
+
+                    <label for="expense-amount">
+                        रकम
+                    </label>
+
+                    <input
+                        type="number"
+                        id="expense-amount"
+                        placeholder="150"
+                        min="1"
+                        required
+                    >
+
+
+                    <label for="expense-category">
+                        Category
+                    </label>
+
+                    <select id="expense-category">
+
+                        <option value="Food">
+                            खाजा / खाना
+                        </option>
+
+                        <option value="Transport">
+                            यातायात
+                        </option>
+
+                        <option value="College">
+                            College
+                        </option>
+
+                        <option value="Mobile">
+                            Mobile / Data
+                        </option>
+
+                        <option value="Entertainment">
+                            Entertainment
+                        </option>
+
+                        <option value="Shopping">
+                            Shopping
+                        </option>
+
+                        <option value="Other">
+                            अन्य
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="expense-submit"
+                    >
+                        खर्च थप्नुहोस्
+                    </button>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- =================================
+                 EXPENSE HISTORY
+            ================================== -->
+
+            <section class="card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            खर्च History
+                        </h2>
+
+                        <p>
+                            तपाईंका recent expenses
+                        </p>
+
+                    </div>
+
+                    <span
+                        id="expense-count"
+                        class="count-badge"
+                    >
+                        ०
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <input
+                    type="search"
+                    id="expense-search"
+                    placeholder="खर्च खोज्नुहोस्..."
+                    autocomplete="off"
+                >
+
+
+                <!-- FILTER -->
+
+                <select id="history-filter">
+
+                    <option value="all">
+                        सबै खर्च
+                    </option>
+
+                    <option value="Food">
+                        खाना / खाजा
+                    </option>
+
+                    <option value="Transport">
+                        यातायात
+                    </option>
+
+                    <option value="College">
+                        College
+                    </option>
+
+                    <option value="Mobile">
+                        Mobile / Data
+                    </option>
+
+                    <option value="Entertainment">
+                        Entertainment
+                    </option>
+
+                    <option value="Shopping">
+                        Shopping
+                    </option>
+
+                    <option value="Other">
+                        अन्य
+                    </option>
+
+                </select>
+
+
+                <!-- HISTORY LIST -->
+
+                <div
+                    id="expense-history"
+                    class="expense-history"
+                >
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            रु
+                        </div>
+
+                        <h3>
+                            अहिलेसम्म खर्च छैन
+                        </h3>
+
+                        <p>
+                            माथिबाट आफ्नो पहिलो expense थप्नुहोस्।
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 SAVINGS GOAL
+            ================================== -->
+
+            <section class="card">
+
+                <h2>
+                    Savings Goal
+                </h2>
+
+
+                <form
+                    id="goal-form"
+                    autocomplete="off"
+                >
+
+                    <label for="goal-name">
+                        Goal
+                    </label>
+
+                    <input
+                        type="text"
+                        id="goal-name"
+                        placeholder="जस्तै: Laptop"
+                    >
+
+
+                    <label for="goal-amount">
+                        चाहिएको रकम
+                    </label>
+
+                    <input
+                        type="number"
+                        id="goal-amount"
+                        placeholder="100000"
+                        min="1"
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Goal Save गर्नुहोस्
+                    </button>
+
+                </form>
+
+
+                <div
+                    id="goal-display"
+                    class="goal-display hidden"
+                >
+
+                    <h3 id="goal-title">
+                        Laptop
+                    </h3>
+
+                    <p id="goal-progress-text">
+                        रु ० / रु ०
+                    </p>
+
+
+                    <div class="progress-container">
+
+                        <div
+                            id="goal-progress"
+                            class="progress-bar"
+                        ></div>
+
+                    </div>
+
+
+                    <button
+                        id="add-saving"
+                        class="secondary-button"
+                        type="button"
+                    >
+                        Saving थप्नुहोस्
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 FOOTER
+            ================================== -->
+
+            <footer>
+
+                <p>
+                    RupeeTrack Student
+                </p>
+
+                <small>
+                    Built with HTML, CSS & JavaScript
+                </small>
+
+            </footer>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         EDIT EXPENSE MODAL
+    ====================================== -->
+
+    <div
+        id="edit-modal"
+        class="modal hidden"
+    >
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>
+                    Expense Edit गर्नुहोस्
+                </h2>
+
+                <button
+                    id="close-modal"
+                    class="modal-close"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form
+                id="edit-form"
+                autocomplete="off"
+            >
+
+                <label for="edit-name">
+                    विवरण
+                </label>
+
+                <input
+                    type="text"
+                    id="edit-name"
+                    required
+                >
+
+
+                <label for="edit-amount">
+                    रकम
+                </label>
+
+                <input
+                    type="number"
+                    id="edit-amount"
+                    min="1"
+                    required
+                >
+
+
+                <label for="edit-category">
+                    Category
+                </label>
+
+                <select id="edit-category">
+
+                    <option value="Food">
+                        खाजा / खाना
+                    </option>
+
+                    <option value="Transport">
+                        यातायात
+                    </option>
+
+                    <option value="College">
+                        College
+                    </option>
+
+                    <option value="Mobile">
+                        Mobile / Data
+                    </option>
+
+                    <option value="Entertainment">
+                        Entertainment
+                    </option>
+
+                    <option value="Shopping">
+                        Shopping
+                    </option>
+
+                    <option value="Other">
+                        अन्य
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Changes Save गर्नुहोस्
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
